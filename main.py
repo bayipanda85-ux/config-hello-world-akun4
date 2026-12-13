@@ -65,12 +65,14 @@ def write_entry(line: str) -> str:
 
 def main() -> None:
     line = check(LINE)
+    audit = config_audit()
+    total = sum(count for _, count in audit)
+    if total != 400:
+        raise ValueError(f"audit totals {total} lines, not the promised 400")
     path = write_entry(line)
     print(f"{line} ({len(line)} chars) -> {path}")
-    total = 0
-    for label, count in config_audit():
-        total += count
-        print(f"  {count:>3} lines: {label}")
+    for label, count in audit:
+        print(f"  {count:>3} lines ({count / total:.1%}): {label}")
     print(f"audit total: {total} lines, one of them useful")
 
 
